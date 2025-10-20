@@ -32,6 +32,7 @@ from urllib.parse import urlencode
 import warnings
 import requests
 import mimetypes
+import base64
 
 from . import xml2dict
 from . import dict2xml
@@ -249,12 +250,20 @@ class PrestaShopWebService(object):
         if self.verbose:
             currentlevel = HTTPConnection.debuglevel
             HTTPConnection.debuglevel = 1
+        credentials = base64.b64encode(f"{self._api_key}:".encode()).decode()
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Authorization': f'Basic {credentials}',
+            'Accept': 'application/json, text/xml, */*',
+            'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
+            'Connection': 'keep-alive'
+        }
         try:
             response = self.client.request(
                 method,
                 url,
                 data=data,
-                headers=request_headers,
+                headers=headers,
             )
         finally:
             if self.verbose:
