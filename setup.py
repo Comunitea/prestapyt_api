@@ -19,16 +19,16 @@ def read(fname):
 setup(
     # Basic package information.
     name = 'prestapyt',
-    use_scm_version=True,
+    #use_scm_version=True,
 
     # Packaging options.
     include_package_data = True,
 
     # Package dependencies.
     install_requires = ['requests', 'future', 'importlib-metadata; python_version < "3.8"'],
-    setup_requires=[
-        'setuptools_scm',
-    ],
+    #setup_requires=[
+    #    'setuptools_scm',
+    #],
 
     # Metadata for PyPI.
 
